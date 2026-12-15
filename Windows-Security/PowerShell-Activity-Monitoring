@@ -1,0 +1,61 @@
+# PowerShell Activity Monitoring – Event ID 4104
+
+## Overview
+PowerShell is a Windows command-line shell and scripting language used for system administration, automation, and management. SOC analysts monitor PowerShell activity because attackers can also abuse it to execute malicious commands and scripts.
+
+## Objectives
+- Understand PowerShell activity monitoring.
+- Monitor PowerShell logs using Windows Event Viewer.
+- Collect PowerShell Operational logs in Splunk.
+- Investigate Event ID 4104.
+- Identify potentially suspicious PowerShell activity.
+
+## Event ID 4104 – Script Block Logging
+Event ID 4104 records PowerShell script block content when Script Block Logging is enabled.
+
+It helps analysts understand what commands or scripts were executed.
+
+## Splunk Log Collection
+Configured Splunk to collect Microsoft-Windows-PowerShell/Operational logs using `inputs.conf`.
+
+Configuration:
+
+    [WinEventLog://Microsoft-Windows-PowerShell/Operational]
+    disabled = 0
+    index = default
+
+Verified that PowerShell Operational events were reaching Splunk.
+
+## Practical Investigation
+Investigated Event ID 4104 using Splunk.
+
+Observed:
+- Host: RAJPOOT
+- Event ID: 4104
+- Script command: Get-ExecutionPolicy -Scope CurrentUser
+- User field: NOT_TRANSLATED
+- Observed event count: 467
+
+## Command Analysis
+
+`Get-ExecutionPolicy -Scope CurrentUser`
+
+This command checks the PowerShell execution policy for the current Windows user.
+
+The activity was consistent with normal administrative activity because the command matched the user's own PowerShell activity.
+
+## Suspicious PowerShell Indicators
+
+Examples of activity that may require further investigation:
+
+- EncodedCommand
+- DownloadString
+- Invoke-Expression
+- ExecutionPolicy Bypass
+- Unexpected PowerShell execution from Microsoft Word or Excel
+
+These indicators do not automatically prove malicious activity. Analysts must investigate the surrounding context.
+
+## SOC Analyst Takeaways
+
+- Event ID 410
